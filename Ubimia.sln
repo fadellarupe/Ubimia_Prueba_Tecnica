@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.5.11716.220 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ubimia", "Ubimia.csproj", "{2F11F8C7-B2F5-D64E-886C-1E7ED6D9784F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2F11F8C7-B2F5-D64E-886C-1E7ED6D9784F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F11F8C7-B2F5-D64E-886C-1E7ED6D9784F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F11F8C7-B2F5-D64E-886C-1E7ED6D9784F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F11F8C7-B2F5-D64E-886C-1E7ED6D9784F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4BA95C4B-3111-49EA-9EA8-E44A2BF42967}
+	EndGlobalSection
+EndGlobal

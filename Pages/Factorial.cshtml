@@ -1,0 +1,22 @@
+@page
+@model FactorialModel
+@{
+    ViewData["Title"] = "Calcular Factorial";
+}
+
+<h2>Calcular Factorial</h2>
+
+<form method="post">
+    <div>
+        <label for="Numero">Número:</label>
+        <input asp-for="Numero" type="number" min="0" required />
+    </div>
+    <button type="submit">Calcular</button>
+</form>
+
+@if (Model.Resultado != null)
+{
+    <div>
+        <strong>Resultado:</strong> @Model.Resultado
+    </div>
+}

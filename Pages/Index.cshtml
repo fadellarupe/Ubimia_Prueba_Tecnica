@@ -1,0 +1,163 @@
+@page
+@using Ubimia.Pages
+@model IndexModel
+@{
+    ViewData["Title"] = "Prueba Técnica .NET C#";
+}
+
+<style>
+    h2 { color: #444; margin-top: 0; }
+    .box {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 20px 28px;
+        margin-bottom: 24px;
+    }
+    .fila-5 {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+    .fila-5 > div { display: flex; flex-direction: column; }
+    .fila-5 label { font-weight: bold; font-size: 0.9em; margin-bottom: 4px; }
+    .fila-5 input { width: 80px; }
+    .resultado { color: #006644; font-weight: bold; margin-top: 10px; display: block; }
+    .error     { color: #c0392b; font-weight: bold; margin-top: 10px; display: block; }
+    .ws-info {
+        background: #fff8e1;
+        border-left: 4px solid #f0a500;
+        padding: 12px 16px;
+        border-radius: 0 6px 6px 0;
+        margin-top: 10px;
+    }
+    h1.titulo { color: #00d4b0; border-bottom: 2px solid #00d4b0; padding-bottom: 6px; }
+    #apiResultado {
+        background: #1e1e1e;
+        color: #d4d4d4;
+        padding: 12px 16px;
+        border-radius: 6px;
+        margin-top: 6px;
+        font-size: 0.9em;
+        overflow-x: auto;
+    }
+</style>
+
+<h1 class="titulo">Ubimia - Prueba Tecnica .NET C#</h1>
+
+<!-- A-1: FACTORIAL -->
+<div class="box">
+    <h2>a-1) Calculo de Factorial</h2>
+    <p>Ingrese un numero entero (0 - 20) para calcular su factorial.</p>
+
+    <form method="post">
+        <label for="txtNumero" class="fw-bold">Numero:</label>
+        <div class="d-flex align-items-center gap-2 mt-1">
+            <input type="text" id="txtNumero" name="txtNumero" maxlength="3"
+                   placeholder="ej. 5" class="form-control" style="width:110px"
+                   oninput="actualizarLink()" />
+            <button type="submit" name="action" value="factorial" class="btn btn-primary"
+                    style="background:#00d4b0; border-color:#00d4b0">
+                Calcular Factorial
+            </button>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ResultadoFactorial))
+        {
+            <span class="@Model.ClaseFactorial">@Model.ResultadoFactorial</span>
+        }
+    </form>
+</div>
+
+<!-- A-2: WEB SERVICE -->
+<div class="box">
+    <h2>a-2) Web Service - FactorialService</h2>
+    <p>La misma funcionalidad esta expuesta como API REST. El link se genera automaticamente con el valor ingresado en A-1 (default: 0):</p>
+
+    <div class="ws-info">
+        <strong>Operaciones disponibles:</strong>
+        <ul class="mb-2">
+            <li><code>GET /api/factorial?n=5</code> devuelve el factorial en JSON</li>
+            <li>Manejo de excepciones: devuelve HTTP 400 con mensaje descriptivo ante entrada invalida.</li>
+        </ul>
+        <strong>URL generada:</strong><br />
+        <a id="apiLink" href="/api/factorial?n=0" target="_blank">
+            <code id="apiLinkText">/api/factorial?n=0</code>
+        </a>
+    </div>
+
+    <div class="mt-3">
+        <button type="button" class="btn btn-secondary" onclick="llamarApi()">
+            Llamar Web Service
+        </button>
+        <div id="apiResultadoWrapper" style="display:none; margin-top:12px;">
+            <strong>Respuesta JSON:</strong>
+            <pre id="apiResultado"></pre>
+        </div>
+    </div>
+</div>
+
+<!-- B-4: ORDENAMIENTO -->
+<div class="box">
+    <h2>b-4) Algoritmo de Ordenamiento (Bubble Sort)</h2>
+    <p>Ingrese 5 numeros enteros. Se ordenaran de menor a mayor.</p>
+
+    <form method="post">
+        <div class="fila-5">
+            <div><label>N 1</label><input type="text" name="txtN1" maxlength="10" class="form-control" /></div>
+            <div><label>N 2</label><input type="text" name="txtN2" maxlength="10" class="form-control" /></div>
+            <div><label>N 3</label><input type="text" name="txtN3" maxlength="10" class="form-control" /></div>
+            <div><label>N 4</label><input type="text" name="txtN4" maxlength="10" class="form-control" /></div>
+            <div><label>N 5</label><input type="text" name="txtN5" maxlength="10" class="form-control" /></div>
+        </div>
+
+        <button type="submit" name="action" value="ordenar"
+                class="btn btn-primary" style="background:#00d4b0; border-color:#00d4b0">
+            Ordenar
+        </button>
+
+        @if (!string.IsNullOrEmpty(Model.ResultadoOrden))
+        {
+            <span class="@Model.ClaseOrden">@Model.ResultadoOrden</span>
+        }
+    </form>
+</div>
+
+@section Scripts {
+<script>
+    function actualizarLink() {
+        const val = document.getElementById('txtNumero').value.trim();
+        const n = (val === '' || isNaN(val)) ? 0 : parseInt(val);
+        const url = '/api/factorial?n=' + n;
+        document.getElementById('apiLink').href = url;
+        document.getElementById('apiLinkText').textContent = url;
+        // ocultar resultado previo si cambia el valor
+        document.getElementById('apiResultadoWrapper').style.display = 'none';
+    }
+
+    async function llamarApi() {
+        const val = document.getElementById('txtNumero').value.trim();
+        const n = (val === '' || isNaN(val)) ? 0 : parseInt(val);
+        const url = '/api/factorial?n=' + n;
+        const wrapper = document.getElementById('apiResultadoWrapper');
+        const pre = document.getElementById('apiResultado');
+
+        wrapper.style.display = 'block';
+
+        try {
+            const resp = await fetch(url);
+            const data = await resp.json();
+            pre.style.color = resp.ok ? '#d4d4d4' : '#f48771';
+            pre.textContent = JSON.stringify(data, null, 2);
+        } catch (e) {
+            pre.style.color = '#f48771';
+            pre.textContent = 'Error de red al llamar el Web Service.';
+        }
+    }
+
+    // Inicializar al cargar la pagina
+    actualizarLink();
+</script>
+}
